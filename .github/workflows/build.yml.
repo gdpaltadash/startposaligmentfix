@@ -1,0 +1,33 @@
+name: Compilar mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Windows
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Usa la version de Geode indicada en mod.json (5.11.2, para GD 2.2081).
+      - name: Compilar
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Win64
+          # Los mismos bindings con los que se compilo Geode 5.11.2.
+          bindings-ref: 1605f500d053f8de122bf5c7dc6d17c24866e02e
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: startpos-align
+          path: ${{ steps.build.outputs.build-output }}/*.geode
+          if-no-files-found: error
