@@ -1,0 +1,9 @@
+{
+	"geode": "5.11.2",
+	"gd": { "win": "2.2081" },
+	"id": "local.startpos-align",
+	"name": "StartPos Align",
+	"version": "v1.0.0",
+	"developer": "Local",
+	"description": "Alinea los StartPos con los ticks de fisica de una partida desde 0."
+}
